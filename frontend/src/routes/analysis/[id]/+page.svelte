@@ -88,7 +88,8 @@
 				<span class="chip">Policies: synthetic “Acme Pay”</span>
 				<span class="chip font-mono">{a.findings.length} obligations · {a.usage.llm_calls} LLM calls · ${a.usage.cost_usd.toFixed(3)}{a.latency_s ? ` · ${Math.round(a.latency_s)}s` : ''}</span>
 			</div>
-			<h1 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{regs.join(' + ')} <span class="text-fg-3">vs</span> {policies.length} internal policies</h1>
+			<h1 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{regs.join(' + ')} <span class="text-fg-3">vs internal policies</span></h1>
+			<p class="mt-1 text-sm text-fg-3">{policies.length} policy documents cited across {a.findings.length} obligations</p>
 		</header>
 
 		<div class="card mb-5 rounded-2xl p-5"><SummaryBar summary={bundle.summary} {filter} ontoggle={toggle} /></div>

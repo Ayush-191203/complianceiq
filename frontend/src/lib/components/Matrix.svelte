@@ -88,7 +88,7 @@
 							onclick={() => onselect(f.obligation.id)}
 						>
 							<td class="sticky left-0 border-b border-line px-4 py-2.5 {active ? 'bg-accent-soft' : 'bg-surface-solid group-hover:bg-surface-2'}">
-								<button class="block w-full text-left focus-visible:outline-none" aria-label="Open evidence for {f.obligation.ref}" onclick={(e) => { e.stopPropagation(); onselect(f.obligation.id); }}>
+								<button class="block w-full text-left focus-visible:outline-none" onclick={(e) => { e.stopPropagation(); onselect(f.obligation.id); }}>
 									<span class="font-mono text-[11px] text-fg-3">{f.obligation.ref}</span>
 									<span class="line-clamp-2 text-[13px] leading-snug text-fg">{f.obligation.text}</span>
 								</button>

@@ -37,8 +37,8 @@
 	--bad-soft: rgb(200 36 58 / 0.09);
 	--ring: #6d5cff;
 	--st-covered: #059669;
-	--st-partial: #a16207;
-	--st-gap: #c2410c;
+	--st-partial: #854d0e;
+	--st-gap: #9a3412; /* ≥4.5:1 on its tint and with white text (WCAG AA) */
 	--st-conflict: #be123c;
 	--st-abstain: #475569;
 	--aurora-1: rgb(124 108 255 / 0.22);
