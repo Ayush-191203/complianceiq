@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/data/runtime/
+node_modules/
+frontend/.svelte-kit/
+frontend/build/
+.DS_Store
+*.log
