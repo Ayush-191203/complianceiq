@@ -358,7 +358,7 @@ requires-dist = [
     { name = "flashrank", specifier = ">=0.2.9" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "langgraph", specifier = ">=0.4" },
-    { name = "mcp", specifier = ">=1.2" },
+    { name = "mcp", specifier = ">=2.3" },
     { name = "networkx", specifier = ">=3.3" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pydantic", specifier = ">=2.8" },

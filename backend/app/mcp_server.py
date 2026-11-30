@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer  # MCP Python SDK v2 (FastMCP was renamed)
 from rank_bm25 import BM25Okapi
 
 from .config import get_settings
@@ -21,7 +21,10 @@ from .corpus import load_demo_documents
 from .models import Analysis
 from .retrieval.index import tokenize
 
-mcp = FastMCP("complianceiq")
+mcp = MCPServer(
+    "complianceiq",
+    instructions="Query regulatory obligations, policy clauses and compliance gaps. Demo policies are synthetic.",
+)
 
 
 @lru_cache
