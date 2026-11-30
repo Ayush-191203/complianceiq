@@ -19,7 +19,7 @@ services:
       - key: LLM_FALLBACK_MODEL
         value: gemini-3.1-flash-lite
       - key: CORS_ORIGINS
-        value: https://complianceiq.onrender.com
+        value: https://complianceiq-fln3.onrender.com
       - key: ANALYSES_PER_IP_PER_HOUR
         value: "3"
       - key: ANALYSES_PER_DAY_GLOBAL

@@ -11,7 +11,7 @@
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-3-FF3E00?logo=svelte&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**[Live demo](https://complianceiq.onrender.com)** · [Demo analysis (instant)](https://complianceiq.onrender.com/analysis/demo) · [Evaluation](#evaluation) · [Architecture](#architecture) · [MCP](#use-it-from-claude-desktop-mcp)
+**[Live demo](https://complianceiq-fln3.onrender.com)** · [Demo analysis (instant)](https://complianceiq-fln3.onrender.com/analysis/demo) · [Evaluation](#evaluation) · [Architecture](#architecture) · [MCP](#use-it-from-claude-desktop-mcp)
 
 <img src="docs/screenshots/home-d.png" alt="ComplianceIQ home with the 3D obligation graph" width="860" />
 
