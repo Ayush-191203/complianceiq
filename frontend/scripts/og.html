@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			@import url('../node_modules/@fontsource-variable/geist/index.css');
+			@import url('../node_modules/@fontsource-variable/jetbrains-mono/index.css');
+			* { box-sizing: border-box; margin: 0; }
+			body { width: 1280px; height: 640px; background: #06060b; color: #f3f3f8; font-family: 'Geist Variable', sans-serif; padding: 70px 78px; position: relative; overflow: hidden; }
+			.aur { position: absolute; inset: 0; background: radial-gradient(700px 420px at 8% 0%, rgba(110,90,255,.30), transparent 70%), radial-gradient(600px 380px at 100% 100%, rgba(40,190,255,.16), transparent 70%); }
+			.brand { position: relative; display: flex; align-items: center; gap: 14px; font-weight: 650; font-size: 26px; }
+			.logo { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(120deg,#8f80ff,#5b47f5); display: grid; place-items: center; box-shadow: 0 10px 40px -8px rgba(124,108,255,.7); }
+			h1 { position: relative; font-size: 64px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 650; margin-top: 50px; max-width: 640px; }
+			h1 span { background: linear-gradient(100deg,#f3f3f8 5%,#8f80ff 50%,#4fd6ff 95%); -webkit-background-clip: text; color: transparent; }
+			.sub { position: relative; margin-top: 22px; font-size: 22px; color: #b1b1c4; max-width: 600px; line-height: 1.4; }
+			.card { position: absolute; right: 70px; top: 120px; width: 420px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); overflow: hidden; }
+			.row { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 15px; }
+			.row:last-child { border: 0; }
+			.ref { font-family: 'JetBrains Mono Variable'; color: #8a8aa0; font-size: 13px; width: 120px; }
+			.b { margin-left: auto; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+			.cv { color: #34d399; background: rgba(52,211,153,.13); } .pa { color: #facc15; background: rgba(250,204,21,.13); }
+			.co { color: #fb7185; background: rgba(251,113,133,.13); } .ga { color: #fb923c; background: rgba(251,146,60,.13); }
+		</style>
+	</head>
+	<body>
+		<div class="aur"></div>
+		<div class="brand">
+			<div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 4.5 7 8v7.5c0 5.6 3.9 9.9 9 12 5.1-2.1 9-6.4 9-12V8l-9-3.5z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.5 16.2l3.2 3.2 6-6.4" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+			ComplianceIQ
+		</div>
+		<h1>Prove compliance, <span>clause by clause.</span></h1>
+		<p class="sub">Agentic RAG maps GDPR &amp; RBI obligations to policy clauses and cites both sides, or abstains.</p>
+		<div class="card">
+			<div class="row"><span class="ref">GDPR 33(1)</span>Breach notified ≤ 72 h<span class="b co">Conflict</span></div>
+			<div class="row"><span class="ref">GDPR 28(2)</span>Sub-processor approval<span class="b ga">Gap</span></div>
+			<div class="row"><span class="ref">RBI 19(a)</span>Need-based access<span class="b pa">Partial</span></div>
+			<div class="row"><span class="ref">RBI 19(c)</span>MFA for privileged users<span class="b cv">Covered</span></div>
+			<div class="row"><span class="ref">RBI 29(a)</span>Half-yearly DR drills<span class="b co">Conflict</span></div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "obligations": 136,
+ "policies_clauses": 85,
+ "status_accuracy": 0.821,
+ "abstention_accuracy": 0.978,
+ "recall_at_5": 0.956,
+ "issue_recall": 1.0,
+ "cost_per_obligation": 0.00062
+}

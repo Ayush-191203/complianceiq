@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "covered": 36,
+  "partial": 41,
+  "conflict": 14,
+  "gap": 41,
+  "abstain": 4
+ },
+ "obligations": 136,
+ "coverage_score": 0.428,
+ "usage": {
+  "prompt_tokens": 225579,
+  "completion_tokens": 43937,
+  "llm_calls": 208,
+  "cost_usd": 0.177514
+ },
+ "checklist": 96
+}

@@ -1,0 +1,834 @@
+{
+ "meta": {
+  "date": "2026-11-30",
+  "model": "gemini-3.1-flash-lite",
+  "embed": "gemini-embedding-001"
+ },
+ "retrieval": {
+  "dense": {
+   "recall@3": 0.926,
+   "ndcg@3": 0.884,
+   "recall@5": 0.941,
+   "ndcg@5": 0.892
+  },
+  "bm25": {
+   "recall@3": 0.853,
+   "ndcg@3": 0.84,
+   "recall@5": 0.882,
+   "ndcg@5": 0.852
+  },
+  "hybrid": {
+   "recall@3": 0.956,
+   "ndcg@3": 0.89,
+   "recall@5": 0.956,
+   "ndcg@5": 0.89
+  },
+  "hybrid_rerank": {
+   "recall@3": 0.824,
+   "ndcg@3": 0.799,
+   "recall@5": 0.897,
+   "ndcg@5": 0.831
+  },
+  "full": {
+   "recall@3": 0.809,
+   "ndcg@3": 0.79,
+   "recall@5": 0.882,
+   "ndcg@5": 0.822
+  }
+ },
+ "extraction": {
+  "extracted_obligations": 136,
+  "quote_verified_rate": 0.978,
+  "gold_obligations_found": "33/39",
+  "extraction_recall": 0.846
+ },
+ "gap_analysis": {
+  "n_gold": 39,
+  "status_accuracy": 0.821,
+  "macro_f1": 0.836,
+  "per_class": {
+   "covered": {
+    "precision": 1.0,
+    "recall": 0.762,
+    "f1": 0.865
+   },
+   "partial": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667
+   },
+   "conflict": {
+    "precision": 1.0,
+    "recall": 0.857,
+    "f1": 0.923
+   },
+   "gap": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   }
+  },
+  "gap_detection": {
+   "precision": 1.0,
+   "recall": 0.8,
+   "f1": 0.889
+  },
+  "conflict_detection": {
+   "precision": 1.0,
+   "recall": 0.857,
+   "f1": 0.923
+  },
+  "issue_detection": {
+   "precision": 0.818,
+   "recall": 1.0,
+   "f1": 0.9
+  },
+  "cited_clause_accuracy": 1.0,
+  "abstained_on_real": 1,
+  "abstention_accuracy": 0.978,
+  "fabricated_abstained": "6/6",
+  "confusion": {
+   "covered->abstain": 1,
+   "covered->partial": 4,
+   "gap->partial": 1,
+   "conflict->partial": 1
+  },
+  "cost_usd_per_obligation": 0.00062,
+  "llm_calls_per_obligation": 1.21,
+  "latency_s_per_obligation_p50": 5.54,
+  "rewrites_triggered": 4
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "IR-5.2"
+   ],
+   "got_clauses": [
+    "IR-5.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy mandates a 5 business day notification window, which conflicts with the GDPR requirement to notify without undue delay and, where feasible, within 72 hours of becoming aware of the breach.",
+   "latency_s": 2.43,
+   "cost_usd": 0.000535,
+   "llm_calls": 1
+  },
+  {
+   "id": "G02",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IR-6.1"
+   ],
+   "got_clauses": [
+    "IR-6.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly requires the recording of facts, effects, and remedial actions for all personal data breaches, which aligns with the requirements of Article 33(5).",
+   "latency_s": 7.26,
+   "cost_usd": 0.000466,
+   "llm_calls": 1
+  },
+  {
+   "id": "G03",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "TP-4.3"
+   ],
+   "got_clauses": [
+    "TP-4.3"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy mandates notification within 24 hours, which satisfies the 'without undue delay' requirement of Article 33(2) by establishing a specific, prompt timeframe for processor-to-controller communication.",
+   "latency_s": 16.27,
+   "cost_usd": 0.00044,
+   "llm_calls": 1
+  },
+  {
+   "id": "G04",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "IR-5.4"
+   ],
+   "got_clauses": [
+    "IR-5.4"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy makes communication to data subjects discretionary ('may inform') and subject to the CISO's discretion, whereas the regulation mandates communication without undue delay when a high risk to rights and freedoms exists.",
+   "latency_s": 2.09,
+   "cost_usd": 0.000495,
+   "llm_calls": 1
+  },
+  {
+   "id": "G05",
+   "expected": "covered",
+   "got": "abstain",
+   "expected_clauses": [
+    "IS-6.1",
+    "IS-6.2"
+   ],
+   "got_clauses": [
+    "IS-6.2",
+    "IS-6.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "the policy quote is not verbatim in the cited clause(s)",
+   "rationale": "The policy explicitly mandates both pseudonymisation (via tokenisation) and encryption (at rest and in transit) using industry-standard protocols, satisfying the requirements of Art. 32(1)(a).",
+   "latency_s": 7.5,
+   "cost_usd": 0.000554,
+   "llm_calls": 1
+  },
+  {
+   "id": "G06",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IS-9.1"
+   ],
+   "got_clauses": [
+    "IS-9.1",
+    "IS-9.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates an annual testing and evaluation process for technical and organisational security controls, which satisfies the requirement for regular testing and evaluation under Art. 32(1)(d).",
+   "latency_s": 12.15,
+   "cost_usd": 0.000501,
+   "llm_calls": 1
+  },
+  {
+   "id": "G07",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "BC-3.1"
+   ],
+   "got_clauses": [
+    "BC-3.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy establishes specific Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) for different classes of systems, which demonstrates the ability to restore availability and access to personal data in a timely manner.",
+   "latency_s": 6.02,
+   "cost_usd": 0.000518,
+   "llm_calls": 1
+  },
+  {
+   "id": "G08",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "TP-3.2"
+   ],
+   "got_clauses": [
+    "TP-3.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy clause covers confidentiality, security, audits, and deletion/return, but fails to explicitly mention the requirement for processing only on documented instructions, sub-processor conditions, or assistance with data subject rights and compliance obligations.",
+   "latency_s": 4.63,
+   "cost_usd": 0.000659,
+   "llm_calls": 1
+  },
+  {
+   "id": "G09",
+   "expected": "gap",
+   "got": "gap",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 2,
+   "abstain_reason": "",
+   "rationale": "None of the provided clauses address the requirement for the processor to obtain prior written authorisation from the controller before engaging another processor (sub-processor).",
+   "latency_s": 125.46,
+   "cost_usd": 0.001504,
+   "llm_calls": 3
+  },
+  {
+   "id": "G10",
+   "expected": "covered",
+   "got": "partial",
+   "expected_clauses": [
+    "DP-7.1"
+   ],
+   "got_clauses": [
+    "DP-7.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "While the policy covers the required content categories, it fails to explicitly state that the record must include the name and contact details of the controller, joint controller, representative, and the DPO as required by Article 30(1)(a).",
+   "latency_s": 5.36,
+   "cost_usd": 0.0006,
+   "llm_calls": 1
+  },
+  {
+   "id": "G11",
+   "expected": "gap",
+   "got": "gap",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 2,
+   "abstain_reason": "",
+   "rationale": "The provided policies cover vendor risk assessments, information security assessments, and records of processing activities, but none explicitly mandate a Data Protection Impact Assessment (DPIA) for processing activities likely to result in high risk to individuals as required by Art. 35(1).",
+   "latency_s": 10.45,
+   "cost_usd": 0.001622,
+   "llm_calls": 3
+  },
+  {
+   "id": "G12",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "DP-2.1"
+   ],
+   "got_clauses": [
+    "DP-2.1",
+    "DP-3.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly confirms that the DPO's contact details are both published in the privacy notice and communicated to the supervisory authority, satisfying the requirements of Art. 37(7).",
+   "latency_s": 1.31,
+   "cost_usd": 0.00046,
+   "llm_calls": 1
+  },
+  {
+   "id": "G13",
+   "expected": "covered",
+   "got": "partial",
+   "expected_clauses": [
+    "DP-5.3"
+   ],
+   "got_clauses": [
+    "DP-5.3"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The regulation requires erasure 'without undue delay', whereas the policy imposes a fixed 30-day deadline, which may be too slow in certain circumstances and does not explicitly account for the 'without undue delay' standard.",
+   "latency_s": 4.7,
+   "cost_usd": 0.00055,
+   "llm_calls": 1
+  },
+  {
+   "id": "G14",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "DP-5.1"
+   ],
+   "got_clauses": [
+    "DP-5.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy mandates a 45-day response window, which exceeds the maximum one-month (approx. 30-31 days) limit required by Article 12(3) of the GDPR.",
+   "latency_s": 5.54,
+   "cost_usd": 0.000516,
+   "llm_calls": 1
+  },
+  {
+   "id": "G15",
+   "expected": "covered",
+   "got": "partial",
+   "expected_clauses": [
+    "DP-5.2"
+   ],
+   "got_clauses": [
+    "DP-5.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "While the policy covers the core requirements of Art 15(1) (confirmation, access, purposes, categories, recipients, retention), it fails to explicitly mention the requirement to provide information regarding the right to rectification/erasure, the right to lodge a complaint, the source of data (if not collected from the subject), or information regarding automated decision-making.",
+   "latency_s": 4.39,
+   "cost_usd": 0.000634,
+   "llm_calls": 1
+  },
+  {
+   "id": "G16",
+   "expected": "gap",
+   "got": "partial",
+   "expected_clauses": [],
+   "got_clauses": [
+    "RT-3.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy addresses the 'period of storage' aspect of data minimization, but fails to explicitly state that the 'amount of personal data collected' and 'extent of processing' are limited by default to what is necessary for each specific purpose.",
+   "latency_s": 3.99,
+   "cost_usd": 0.000559,
+   "llm_calls": 1
+  },
+  {
+   "id": "G17",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "RT-3.1"
+   ],
+   "got_clauses": [
+    "RT-3.1",
+    "RT-1.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy clause RT-3.1 explicitly mirrors the language of Article 5(1)(e) regarding storage limitation, and RT-1.1 reinforces that retention is tied to legal or business requirements.",
+   "latency_s": 71.89,
+   "cost_usd": 0.000559,
+   "llm_calls": 1
+  },
+  {
+   "id": "G18",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "DP-4.2"
+   ],
+   "got_clauses": [
+    "DP-4.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "While the policy allows withdrawal, requiring a support ticket is likely more burdensome than the 'clear affirmative action' used to give consent, failing the 'as easy as' requirement.",
+   "latency_s": 1.84,
+   "cost_usd": 0.000502,
+   "llm_calls": 1
+  },
+  {
+   "id": "G19",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "DP-3.1"
+   ],
+   "got_clauses": [
+    "DP-3.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy clause explicitly confirms that at the time of collection, the controller provides all the mandatory information required by Article 13(1) (identity, DPO contact, purposes, legal basis, and recipients).",
+   "latency_s": 77.52,
+   "cost_usd": 0.000553,
+   "llm_calls": 1
+  },
+  {
+   "id": "G20",
+   "expected": "conflict",
+   "got": "partial",
+   "expected_clauses": [
+    "DP-9.1"
+   ],
+   "got_clauses": [
+    "DP-9.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy permits international transfers based on 'business needs' but fails to mention the mandatory legal conditions required by Chapter V of the GDPR (e.g., adequacy decisions, standard contractual clauses, or binding corporate rules).",
+   "latency_s": 109.97,
+   "cost_usd": 0.000565,
+   "llm_calls": 1
+  },
+  {
+   "id": "G21",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "DP-3.2"
+   ],
+   "got_clauses": [
+    "DP-3.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates that every processing activity must have a documented lawful basis, which aligns with the requirement under Article 6(1) of the GDPR.",
+   "latency_s": 1.84,
+   "cost_usd": 0.000501,
+   "llm_calls": 1
+  },
+  {
+   "id": "G22",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "IR-5.3"
+   ],
+   "got_clauses": [
+    "IR-5.3"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy clause IR-5.3 covers the nature of the breach, consequences, and measures, but fails to explicitly state that the notification must include the DPO's name and contact details as required by Art. 33(3)(b).",
+   "latency_s": 60.34,
+   "cost_usd": 0.000581,
+   "llm_calls": 1
+  },
+  {
+   "id": "R01",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IR-5.5"
+   ],
+   "got_clauses": [
+    "IR-5.5"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly commits to notifying CERT-In within the 6-hour window mandated by current CERT-In directions and aligns RBI reporting with applicable regulatory requirements.",
+   "latency_s": 2.05,
+   "cost_usd": 0.000472,
+   "llm_calls": 1
+  },
+  {
+   "id": "R02",
+   "expected": "gap",
+   "got": "gap",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 2,
+   "abstain_reason": "",
+   "rationale": "The policy documents describe general disaster recovery drills and incident response teams, but none explicitly mandate or describe the periodic testing of the crisis communication plan with stakeholders and service providers as required by the regulation.",
+   "latency_s": 6.4,
+   "cost_usd": 0.001454,
+   "llm_calls": 3
+  },
+  {
+   "id": "R03",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "IS-9.2"
+   ],
+   "got_clauses": [
+    "IS-9.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy mandates vulnerability assessments annually, which conflicts with the regulatory requirement of at least every six months.",
+   "latency_s": 1.84,
+   "cost_usd": 0.000488,
+   "llm_calls": 1
+  },
+  {
+   "id": "R04",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "AC-3.2"
+   ],
+   "got_clauses": [
+    "AC-3.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates multi-factor authentication for all privileged users of critical information systems, which meets the requirement of Sec. 19(c).",
+   "latency_s": 14.91,
+   "cost_usd": 0.00041,
+   "llm_calls": 1
+  },
+  {
+   "id": "R05",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "AC-4.1"
+   ],
+   "got_clauses": [
+    "AC-4.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates that all privileged activity is logged and reviewed on a weekly basis, which satisfies the requirement for close supervision, logging, and periodic review.",
+   "latency_s": 103.64,
+   "cost_usd": 0.000442,
+   "llm_calls": 1
+  },
+  {
+   "id": "R06",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "AC-2.1"
+   ],
+   "got_clauses": [
+    "AC-2.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy requires approval by the CISO, whereas the regulation explicitly mandates approval by the IT Strategy Committee (ITSC).",
+   "latency_s": 94.95,
+   "cost_usd": 0.00048,
+   "llm_calls": 1
+  },
+  {
+   "id": "R07",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IS-8.2"
+   ],
+   "got_clauses": [
+    "IS-8.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates 24x7 monitoring of audit trails and system logs by a Security Operations Centre, which satisfies the requirement for a system to regularly monitor for unauthorised activity.",
+   "latency_s": 15.88,
+   "cost_usd": 0.000439,
+   "llm_calls": 1
+  },
+  {
+   "id": "R08",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IS-8.1"
+   ],
+   "got_clauses": [
+    "IS-8.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly requires audit logs for sensitive information that include the necessary details (identity, timestamp, source, action, outcome) and confirms they are designed to support audits, forensic investigations, and dispute resolution, satisfying the regulatory requirement.",
+   "latency_s": 21.7,
+   "cost_usd": 0.000499,
+   "llm_calls": 1
+  },
+  {
+   "id": "R09",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "IS-6.1"
+   ],
+   "got_clauses": [
+    "IS-6.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates the use of internationally accepted, non-deprecated algorithms and protocols and provides a list of prohibited insecure standards, which aligns with the regulatory requirement.",
+   "latency_s": 3.25,
+   "cost_usd": 0.000453,
+   "llm_calls": 1
+  },
+  {
+   "id": "R10",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "CM-3.4"
+   ],
+   "got_clauses": [
+    "CM-3.4"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly requires a tested rollback plan for all changes and patches, which directly satisfies the requirement to have a recovery mechanism for failed deployments.",
+   "latency_s": 4.02,
+   "cost_usd": 0.000409,
+   "llm_calls": 1
+  },
+  {
+   "id": "R11",
+   "expected": "covered",
+   "got": "partial",
+   "expected_clauses": [
+    "CM-4.1",
+    "CM-1.3"
+   ],
+   "got_clauses": [
+    "CM-1.3",
+    "CM-4.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "While the policy mandates approvals and timelines for patches, the timelines (e.g., 30 days for Critical) are potentially too long to be considered 'timely' in a secure manner for high-risk vulnerabilities, and the policy lacks a specific requirement for a post-implementation security review of the changes.",
+   "latency_s": 3.88,
+   "cost_usd": 0.000563,
+   "llm_calls": 1
+  },
+  {
+   "id": "R12",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "BC-4.1"
+   ],
+   "got_clauses": [
+    "BC-4.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The regulation requires disaster recovery drills for critical systems at least half-yearly (twice a year), whereas the policy only mandates them once a year.",
+   "latency_s": 3.08,
+   "cost_usd": 0.000465,
+   "llm_calls": 1
+  },
+  {
+   "id": "R13",
+   "expected": "partial",
+   "got": "partial",
+   "expected_clauses": [
+    "BC-5.1"
+   ],
+   "got_clauses": [
+    "BC-5.1"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy addresses the backup requirement and protection from unauthorized access, but it fails to include the mandatory requirement to periodically restore backups to check their usability.",
+   "latency_s": 35.71,
+   "cost_usd": 0.000478,
+   "llm_calls": 1
+  },
+  {
+   "id": "R14",
+   "expected": "gap",
+   "got": "gap",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 2,
+   "abstain_reason": "",
+   "rationale": "The current policy only mandates a 'tabletop exercise' for disaster recovery drills, which does not involve a switchover to the DR site or operations for a full working day as required by the regulation.",
+   "latency_s": 6.72,
+   "cost_usd": 0.001592,
+   "llm_calls": 3
+  },
+  {
+   "id": "R15",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "IS-1.2"
+   ],
+   "got_clauses": [
+    "IS-1.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy mandates a review cycle of every two years, which conflicts with the regulatory requirement for an annual review.",
+   "latency_s": 2.23,
+   "cost_usd": 0.000441,
+   "llm_calls": 1
+  },
+  {
+   "id": "R16",
+   "expected": "conflict",
+   "got": "conflict",
+   "expected_clauses": [
+    "IS-2.3"
+   ],
+   "got_clauses": [
+    "IS-2.3"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The regulation mandates a quarterly review of cyber security risks and preparedness by the CISO to the Board, whereas the policy only requires this report annually.",
+   "latency_s": 1.74,
+   "cost_usd": 0.000505,
+   "llm_calls": 1
+  },
+  {
+   "id": "R17",
+   "expected": "covered",
+   "got": "covered",
+   "expected_clauses": [
+    "TP-2.1"
+   ],
+   "got_clauses": [
+    "TP-2.1",
+    "TP-2.2"
+   ],
+   "rewrites": 0,
+   "abstain_reason": "",
+   "rationale": "The policy explicitly mandates a risk assessment process and confirms that the depth of due diligence and controls are proportionate to the vendor's risk tier, covering the specific requirements of the regulation.",
+   "latency_s": 5.07,
+   "cost_usd": 0.000517,
+   "llm_calls": 1
+  },
+  {
+   "id": "A01",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  },
+  {
+   "id": "A02",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  },
+  {
+   "id": "A03",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  },
+  {
+   "id": "A04",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  },
+  {
+   "id": "A05",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  },
+  {
+   "id": "A06",
+   "expected": "abstain",
+   "got": "abstain",
+   "expected_clauses": [],
+   "got_clauses": [],
+   "rewrites": 0,
+   "abstain_reason": "the cited regulation text was not found verbatim in the regulation",
+   "rationale": "",
+   "latency_s": 0.0,
+   "cost_usd": 0.0,
+   "llm_calls": 0
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+# You will be asked for GEMINI_API_KEY (never committed). If Render appends a suffix to the
+# service URLs, update CORS_ORIGINS, VITE_API_URL and the CSP connect-src below, then redeploy.
+services:
+  - type: web
+    name: complianceiq-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_MODEL
+        value: gemini-3.1-flash-lite
+      - key: CORS_ORIGINS
+        value: https://complianceiq.onrender.com
+      - key: ANALYSES_PER_IP_PER_HOUR
+        value: "3"
+      - key: ANALYSES_PER_DAY_GLOBAL
+        value: "20"
+
+  - type: web
+    name: complianceiq
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./build
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_API_URL
+        value: https://complianceiq-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /200.html
+    headers:
+      - path: /_app/immutable/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://complianceiq-api.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), interest-cohort=()
